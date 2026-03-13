@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENC Agency — Brand Strategy & Design</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --orange: #f15a35;
+      --black: #111111;
+      --white: #ffffff;
+      --gray-light: #f4f4f2;
+      --gray-mid: #e0e0e0;
+      --gray-text: #777777;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── NAV ─────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 52px;
+      transition: background 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+      background: var(--white);
+      padding: 18px 52px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 52px 88px;
+      background: var(--white);
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 7.5vw, 104px);
+      line-height: 1.0;
+      max-width: 1000px;
+      margin-bottom: 36px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--gray-text);
+      line-height: 1.55;
+      max-width: 420px;
+    }
+
+    .hero-aside {
+      position: absolute;
+      bottom: 88px;
+      right: 52px;
+      text-align: right;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--gray-text);
+      line-height: 1.6;
+    }
+
+    /* ─── MARQUEE ─────────────────────────────── */
+    .marquee-bar {
+      background: var(--black);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: slide 30s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .m-item {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 0 36px;
+    }
+
+    .m-dot { color: var(--orange); }
+
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SHARED UTILITIES ────────────────────── */
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-size: clamp(34px, 4.5vw, 60px);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--black);
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.22s, color 0.22s, border-color 0.22s;
+    }
+
+    .btn:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-fill {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .btn-fill:hover {
+      background: #d94a26;
+      border-color: #d94a26;
+      color: var(--white);
+    }
+
+    .btn-ghost-white {
+      border-color: rgba(255,255,255,0.5);
+      color: var(--white);
+    }
+
+    .btn-ghost-white:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    /* ─── ABOUT INTRO ─────────────────────────── */
+    .about-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      padding: 120px 52px;
+    }
+
+    .about-intro .headline {
+      font-size: clamp(38px, 4.5vw, 62px);
+    }
+
+    .about-intro .headline em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .about-body p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 22px;
+    }
+
+    /* ─── WORK ────────────────────────────────── */
+    .work-section {
+      padding: 80px 52px 100px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 44px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+      background: var(--gray-light);
+    }
+
+    .work-card:first-child {
+      grid-column: span 2;
+      aspect-ratio: 21/8;
+    }
+
+    .work-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: clamp(28px, 4vw, 60px);
+      color: rgba(0,0,0,0.18);
+      transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+
+    .work-card:hover .work-placeholder {
+      transform: scale(1.04);
+    }
+
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 36px;
+    }
+
+    .work-card:hover .work-overlay { opacity: 1; }
+
+    .work-overlay-inner { color: #fff; }
+
+    .work-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .work-title {
+      font-size: 22px;
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    /* project bg colors */
+    .c-amara   { background: #ede6d9; }
+    .c-estelle { background: #191926; }
+    .c-dylann  { background: #c3d4e5; }
+    .c-sophias { background: #f2ead8; }
+    .c-two     { background: #e5d4de; }
+    .c-known   { background: #d6e7d9; }
+    .c-action  { background: #181818; }
+    .c-melt    { background: #f5e9d4; }
+
+    .c-estelle .work-placeholder,
+    .c-action  .work-placeholder { color: rgba(255,255,255,0.18); }
+
+    /* ─── METHOD ──────────────────────────────── */
+    .method-section {
+      background: var(--black);
+      color: var(--white);
+      padding: 120px 52px;
+    }
+
+    .method-section .label { color: var(--orange); }
+    .method-section .section-heading { color: var(--white); margin-bottom: 72px; }
+
+    .method-steps { display: grid; }
+
+    .method-step {
+      display: grid;
+      grid-template-columns: 72px 260px 1fr;
+      gap: 40px;
+      align-items: start;
+      padding: 52px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .method-step:last-child { border-bottom: none; }
+
+    .step-num {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      padding-top: 8px;
+    }
+
+    .step-name {
+      font-size: clamp(30px, 3vw, 44px);
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    .step-body p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 20px;
+    }
+
+    .step-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border-bottom: 1px solid var(--orange);
+      padding-bottom: 1px;
+      transition: opacity 0.2s;
+    }
+
+    .step-link:hover { opacity: 0.65; }
+
+    /* ─── SERVICES ────────────────────────────── */
+    .services-section { padding: 120px 52px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+    }
+
+    .svc-item {
+      background: var(--gray-light);
+      padding: 40px 36px;
+      border: 1px solid var(--gray-mid);
+      transition: background 0.2s;
+    }
+
+    .svc-item:hover { background: var(--white); }
+
+    .svc-num {
+      display: block;
+      font-size: 10px;
+      color: var(--orange);
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .svc-name {
+      font-size: 20px;
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+    }
+
+    /* ─── PARTNERSHIP ─────────────────────────── */
+    .partnership-section {
+      padding: 100px 52px 120px;
+      max-width: 880px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .partnership-section .section-heading {
+      font-size: clamp(36px, 5vw, 68px);
+      margin-bottom: 36px;
+    }
+
+    .partnership-section p {
+      font-size: 19px;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .partnership-section .cta-row { margin-top: 48px; }
+
+    /* ─── PRESS ───────────────────────────────── */
+    .press-section {
+      border-top: 1px solid var(--gray-mid);
+      padding: 72px 52px;
+    }
+
+    .press-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 52px;
+    }
+
+    .press-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 72px;
+      flex-wrap: wrap;
+    }
+
+    .press-name {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #c8c8c8;
+      letter-spacing: 0.03em;
+      transition: color 0.25s;
+      cursor: default;
+    }
+
+    .press-name:hover { color: var(--black); }
+
+    /* ─── TESTIMONIALS ────────────────────────── */
+    .testimonials-section {
+      background: var(--gray-light);
+      padding: 120px 52px;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 56px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      padding: 52px 48px;
+    }
+
+    .testi-quote {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.75;
+      color: #333;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .testi-quote::before {
+      content: '\201C';
+      font-size: 64px;
+      color: var(--orange);
+      line-height: 0;
+      vertical-align: -26px;
+      margin-right: 4px;
+    }
+
+    .testi-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .testi-company {
+      font-size: 12px;
+      color: var(--gray-text);
+      margin-top: 4px;
+    }
+
+    /* ─── FAQ ─────────────────────────────────── */
+    .faq-section {
+      padding: 120px 52px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .faq-section .section-heading { margin-bottom: 56px; }
+
+    .faq-item { border-bottom: 1px solid var(--gray-mid); }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 28px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      font-family: 'Georgia', serif;
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--black);
+      font-family: monospace;
+      transition: background 0.22s, border-color 0.22s, color 0.22s;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.42s ease;
+    }
+
+    .faq-answer-body {
+      padding: 0 48px 32px 0;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #555;
+      max-width: 740px;
+    }
+
+    .faq-answer-body a {
+      color: var(--orange);
+      border-bottom: 1px solid var(--orange);
+    }
+
+    /* ─── ENCSIDER ────────────────────────────── */
+    .encsider-section {
+      background: var(--black);
+      color: var(--white);
+      padding: 120px 52px;
+    }
+
+    .encsider-section .label { color: var(--orange); }
+    .encsider-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 52px;
+    }
+    .encsider-head .section-heading { color: var(--white); }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .blog-card { cursor: pointer; }
+
+    .blog-img {
+      aspect-ratio: 3/2;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .blog-card:nth-child(1) .blog-img { background: #2b1e3d; }
+    .blog-card:nth-child(2) .blog-img { background: #1e302b; }
+    .blog-card:nth-child(3) .blog-img { background: #302b1e; }
+    .blog-card:nth-child(4) .blog-img { background: #1e2b30; }
+    .blog-card:nth-child(5) .blog-img { background: #301e2b; }
+    .blog-card:nth-child(6) .blog-img { background: #2b301e; }
+    .blog-card:nth-child(7) .blog-img { background: #1e1e30; }
+    .blog-card:nth-child(8) .blog-img { background: #301e1e; }
+
+    .blog-date {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 8px;
+    }
+
+    .blog-title {
+      font-family: 'Georgia', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.4;
+      transition: color 0.2s;
+    }
+
+    .blog-card:hover .blog-title { color: var(--orange); }
+
+    .encsider-cta { text-align: center; margin-top: 64px; }
+
+    /* ─── CONTACT ─────────────────────────────── */
+    .contact-section {
+      padding: 120px 52px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+
+    .contact-left .section-heading { margin-bottom: 22px; }
+
+    .contact-left p {
+      font-size: 17px;
+      line-height: 1.75;
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: 16px;
+      color: var(--orange);
+      border-bottom: 1px solid var(--orange);
+      padding-bottom: 2px;
+      margin-bottom: 36px;
+      transition: opacity 0.2s;
+    }
+
+    .contact-email:hover { opacity: 0.7; }
+
+    .contact-form {
+      display: grid;
+      gap: 22px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 8px; }
+
+    .field label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      padding: 14px 16px;
+      border: 1.5px solid var(--gray-mid);
+      font-family: inherit;
+      font-size: 15px;
+      background: var(--white);
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--black);
+    }
+
+    .field textarea { resize: vertical; min-height: 120px; }
+
+    .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23111' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+
+    .form-submit { width: 100%; text-align: center; padding: 16px 32px; }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 88px 52px 48px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 52px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-brand-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.45);
+      max-width: 300px;
+    }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-contact-links a {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 12px;
+      transition: color 0.2s;
+    }
+
+    .footer-contact-links a:hover { color: var(--white); }
+
+    .footer-clock {
+      margin-top: 28px;
+    }
+
+    .clock-greeting {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 4px;
+    }
+
+    .clock-time {
+      font-size: 26px;
+      font-weight: 200;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .clock-city {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 36px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-social a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover { color: var(--white); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-logo">ENC</div>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#encsider">ENCsider</a></li>
+      <li><a href="#">Press</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ───────────────────────────────── -->
+  <section class="hero">
+    <span class="hero-eyebrow">Born in Phoenix &nbsp;/&nbsp; Creating everywhere</span>
+    <h1>Designing brands that own the room, break the mold, and drive connection.</h1>
+    <p class="hero-sub">Strategy, story, and stunning creative&thinsp;.&thinsp;.&thinsp;. together.</p>
+    <p class="hero-aside">We're not like other agencies&thinsp;.&thinsp;.&thinsp;.<br>on purpose.</p>
+  </section>
+
+  <!-- ── MARQUEE ────────────────────────────── -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="m-item">Brand Strategy</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Identity Design</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Web Design</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Campaigns</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Social Media</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Print &amp; Packaging</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Naming</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Retail Design</span><span class="m-item m-dot">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="m-item">Brand Strategy</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Identity Design</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Web Design</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Campaigns</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Social Media</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Print &amp; Packaging</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Naming</span><span class="m-item m-dot">✦</span>
+      <span class="m-item">Retail Design</span><span class="m-item m-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT INTRO ────────────────────────── -->
+  <section class="about-intro" id="about">
+    <div>
+      <span class="label">About ENC</span>
+      <h2 class="headline">We're not like<br>other agencies&thinsp;.&thinsp;.&thinsp;.<br><em>on purpose.</em></h2>
+    </div>
+    <div class="about-body">
+      <p>ENC wasn't built to play by the rules. We're here to raise the standard, to make people pause, lean in, and know brands are built on substance, not spin.</p>
+      <p>Born in Phoenix. Creating everywhere. Strategy-led, story-driven, obsessively crafted for brands that actually want to mean something.</p>
+      <a href="#" class="btn">More About Us</a>
+    </div>
+  </section>
+
+  <!-- ── FEATURED WORK ──────────────────────── -->
+  <section class="work-section" id="work">
+    <div class="section-head">
+      <div>
+        <span class="label">Featured Work</span>
+        <h2 class="section-heading">Brands with soul.</h2>
+      </div>
+      <a href="#" class="btn">View All Work</a>
+    </div>
+
+    <div class="work-grid">
+
+      <div class="work-card c-amara">
+        <div class="work-placeholder">Amara</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Food &amp; Beverage</span>
+            <p class="work-title">sip. share. stay awhile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-estelle">
+        <div class="work-placeholder">Estelle</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Food &amp; Beverage</span>
+            <p class="work-title">Estelle doesn't do arrivals. Only entrances.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-dylann">
+        <div class="work-placeholder">Dylann Wolfe</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Fashion</span>
+            <p class="work-title">Born of the sea. Bound to Protect It.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-sophias">
+        <div class="work-placeholder">Sophia's</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Food &amp; Beverage</span>
+            <p class="work-title">The Daily Done Different</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-two">
+        <div class="work-placeholder">Two of a Kind</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Beauty</span>
+            <p class="work-title">Kind Brow Club</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-known">
+        <div class="work-placeholder">Known Goods</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Interior Design</span>
+            <p class="work-title">From the Floor Up: This Isn't Just a Rug Line</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-action">
+        <div class="work-placeholder">Action Wine</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Food &amp; Beverage</span>
+            <p class="work-title">No Guts, No Glory</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-card c-melt">
+        <div class="work-placeholder">Melt</div>
+        <div class="work-overlay">
+          <div class="work-overlay-inner">
+            <span class="work-tag">Beauty</span>
+            <p class="work-title">Welcome to the Magic</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── THE ENC METHOD ─────────────────────── -->
+  <section class="method-section" id="method">
+    <span class="label">Our Process</span>
+    <h2 class="section-heading">The ENC Method.</h2>
+
+    <div class="method-steps">
+
+      <div class="method-step">
+        <span class="step-num">01</span>
+        <h3 class="step-name">Strategy</h3>
+        <div class="step-body">
+          <p>Define the strategic core of your brand: who it's for, what it stands for, and how it shows up in the world. Messaging is established here, creating alignment across leadership, creative, and marketing.</p>
+          <a href="#" class="step-link">More about us</a>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <span class="step-num">02</span>
+        <h3 class="step-name">Identity</h3>
+        <div class="step-body">
+          <p>Translate clarity into a visual system that aligns. Defines how your brand looks and feels — creating a recognizable, flexible identity that works across platforms and grows with the brand.</p>
+          <a href="#" class="step-link">See our work</a>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <span class="step-num">03</span>
+        <h3 class="step-name">Web</h3>
+        <div class="step-body">
+          <p>Websites are business tools, where messaging, structure, and design work together to guide visitors, tell the story in the right order, and support conversion. Create a digital experience that communicates clearly and works hard for your brand.</p>
+          <a href="#" class="step-link">Explore all things web</a>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <span class="step-num">04</span>
+        <h3 class="step-name">Campaign</h3>
+        <div class="step-body">
+          <p>Campaigns built with purpose. Get cohesive visuals that strengthen your brand and support real use cases.</p>
+          <a href="#" class="step-link">See recent campaigns</a>
+        </div>
+      </div>
+
+      <div class="method-step">
+        <span class="step-num">05</span>
+        <h3 class="step-name">Social</h3>
+        <div class="step-body">
+          <p>Rollout, consistency, and presence to help you show up with clarity and momentum beyond launch. A confident, aligned brand presence in the market.</p>
+          <a href="#" class="step-link">Learn more</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SERVICES ───────────────────────────── -->
+  <section class="services-section" id="services">
+    <div class="section-head">
+      <div>
+        <span class="label">What We Do</span>
+        <h2 class="section-heading">Full-service branding.</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="svc-item"><span class="svc-num">01</span><h3 class="svc-name">Brand Messaging</h3></div>
+      <div class="svc-item"><span class="svc-num">02</span><h3 class="svc-name">Branding</h3></div>
+      <div class="svc-item"><span class="svc-num">03</span><h3 class="svc-name">Web Design</h3></div>
+      <div class="svc-item"><span class="svc-num">04</span><h3 class="svc-name">Campaigns</h3></div>
+      <div class="svc-item"><span class="svc-num">05</span><h3 class="svc-name">Social Media Marketing</h3></div>
+      <div class="svc-item"><span class="svc-num">06</span><h3 class="svc-name">Print &amp; Packaging</h3></div>
+      <div class="svc-item"><span class="svc-num">07</span><h3 class="svc-name">Marketing Collateral</h3></div>
+      <div class="svc-item"><span class="svc-num">08</span><h3 class="svc-name">Naming</h3></div>
+      <div class="svc-item"><span class="svc-num">09</span><h3 class="svc-name">Retail Design</h3></div>
+    </div>
+  </section>
+
+  <!-- ── PARTNERSHIP ────────────────────────── -->
+  <section class="partnership-section">
+    <span class="label" style="text-align:center;">How We Work</span>
+    <h2 class="section-heading">The best work doesn't come from isolation, it comes from trust.</h2>
+    <p>We bring our full expertise, you bring your full vision, and together we make magic.</p>
+    <p>This isn't a handoff, it's a hands-on, heart-in creative partnership.</p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-fill">Book a Strategy Session</a>
+    </div>
+  </section>
+
+  <!-- ── PRESS ──────────────────────────────── -->
+  <section class="press-section">
+    <p class="press-label">Our clients have been featured in</p>
+    <div class="press-logos">
+      <span class="press-name">Forbes</span>
+      <span class="press-name">Inc.</span>
+      <span class="press-name">Byrdie</span>
+      <span class="press-name">Glamour</span>
+      <span class="press-name">Allure</span>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ───────────────────────── -->
+  <section class="testimonials-section">
+    <span class="label">Client Love</span>
+    <h2 class="section-heading">What they're saying.</h2>
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <p class="testi-quote">The success of Amara began when you all came in to our team. Everyone comments on the branding, on the website, on the logo. So thank you really!!</p>
+        <p class="testi-name">Maria, Owner + Founder</p>
+        <p class="testi-company">Amara</p>
+      </div>
+
+      <div class="testi-card">
+        <p class="testi-quote">ENC isn't just a marketing company, they're brand whisperers. From the start, they took the time to truly get to know us and then transformed all of that into magic we get to show off every day. We are beyond grateful to have ENC as part of our story.</p>
+        <p class="testi-name">Carmen, Owner + Co-Founder</p>
+        <p class="testi-company">Need to Know</p>
+      </div>
+
+      <div class="testi-card">
+        <p class="testi-quote">Our brand kick off had me excited ALL day! I'm just so grateful for your creative expertise and understanding of the brand. I'm so obsessed with both logo directions — how am I supposed to choose!? Does anyone ever have two logos?</p>
+        <p class="testi-name">Morgan, Owner + Founder</p>
+        <p class="testi-company">Dylann Wolfe</p>
+      </div>
+
+      <div class="testi-card">
+        <p class="testi-quote">You ladies have completely outdone yourselves. This new life of the brand is perfect &amp; better than I could ever imagined. So frigging insane. Thank you!</p>
+        <p class="testi-name">Judi, Owner + Founder</p>
+        <p class="testi-company">Jubilee Interiors</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAQ ────────────────────────────────── -->
+  <section class="faq-section">
+    <span class="label">FAQ</span>
+    <h2 class="section-heading">Got questions?<br>We've got answers.</h2>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        Do you work with brands outside of Phoenix?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-answer-body">Absolutely&thinsp;.&thinsp;.&thinsp;. and we do it all the time. ENC is based in Phoenix, but our clients are everywhere. We've built brands for founders in California, New York, Colorado, and beyond. Our process is built for remote collaboration, so wherever you are, you get the same hands-on, strategy-first experience. Distance has never once diluted the work.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        How is ENC different from other branding agencies?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-answer-body">Most agencies hand you a logo and call it a brand. We don't. ENC is strategy-led, which means we figure out who your brand is before we ever open a design file. Every project is a real partnership: you bring the vision, we bring the framework, the creative, and the obsession to make it all click. The result is a brand that doesn't just look right&thinsp;.&thinsp;.&thinsp;. it feels right, and it works.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        What does working with ENC actually look like?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-answer-body">It starts with strategy. We dig into your brand's positioning, audience, messaging, and competitive space before anything is designed. From there, we build your visual identity, your website, your campaigns — in whatever combination makes sense for where you are. Projects are run through Basecamp, communication is clear, and you're involved at every stage. No black boxes. No surprises. Just a process that's been refined over 7+ years of building brands that actually launch, grow, and get noticed.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        How do I know if I'm ready to work with ENC?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-answer-body">If you're building something new and want to get the brand right from the start, you're ready. If you've been in business a while but your brand has outgrown what it used to be, you're ready. If you're tired of feeling embarrassed by your website or cringing at your own logo&thinsp;.&thinsp;.&thinsp;. definitely ready. The best place to start is our free strategy session. No pressure, no pitch, just an honest conversation about where your brand is and where it needs to go.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        Still have questions?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p class="faq-answer-body">You know where to find us&thinsp;.&thinsp;.&thinsp;. and if you don't, fill out the form below! <a href="#contact">Get in touch</a></p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── ENCSIDER ───────────────────────────── -->
+  <section class="encsider-section" id="encsider">
+    <div class="encsider-head">
+      <div>
+        <span class="label">The Blog</span>
+        <h2 class="section-heading">ENCsider.</h2>
+      </div>
+      <a href="#" class="btn btn-ghost-white">View All Posts</a>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">March 9, 2026</p>
+        <p class="blog-title">The ENC Spring Edit</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">February 26, 2026</p>
+        <p class="blog-title">Meet Ellyse</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">March 4, 2026</p>
+        <p class="blog-title">Currently: Outside</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">February 12, 2026</p>
+        <p class="blog-title">Love Deserves More Than One Day</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">February 5, 2026</p>
+        <p class="blog-title">Meet Jessica</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">January 29, 2026</p>
+        <p class="blog-title">Meet Marly</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">January 23, 2026</p>
+        <p class="blog-title">Meet Channing</p>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img"></div>
+        <p class="blog-date">December 18, 2025</p>
+        <p class="blog-title">Who are Those Girls?</p>
+      </div>
+    </div>
+
+    <div class="encsider-cta">
+      <a href="#" class="btn btn-ghost-white">See All Posts &nbsp;→</a>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────── -->
+  <section class="contact-section" id="contact">
+    <div class="contact-left">
+      <span class="label">Get in Touch</span>
+      <h2 class="section-heading">Let's build something worth talking about.</h2>
+      <p>Ready to raise the standard? Book a free strategy session and let's talk about where your brand is and where it needs to go.</p>
+      <a href="mailto:info@encagency.com" class="contact-email">info@encagency.com</a>
+      <br>
+      <a href="#" class="btn btn-fill">Book Your Strategy Session</a>
+    </div>
+
+    <form class="contact-form" onsubmit="return false;">
+      <div class="field">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="First &amp; Last Name">
+      </div>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="hello@yourbrand.com">
+      </div>
+      <div class="field">
+        <label for="brand">Brand / Business Name</label>
+        <input type="text" id="brand" placeholder="Your brand name">
+      </div>
+      <div class="field">
+        <label for="service">Service of Interest</label>
+        <select id="service">
+          <option value="" disabled selected>Select a service...</option>
+          <option>Brand Messaging</option>
+          <option>Branding</option>
+          <option>Web Design</option>
+          <option>Campaigns</option>
+          <option>Social Media Marketing</option>
+          <option>Print &amp; Packaging</option>
+          <option>Full Package</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Tell Us About Your Brand</label>
+        <textarea id="message" placeholder="What are you building and where do you need support?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-fill form-submit">Send It &nbsp;→</button>
+    </form>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+
+      <div>
+        <p class="footer-brand-name">ENC</p>
+        <p class="footer-tagline">The non-agency agency for brands ready to go deeper, look sharper, and grow smarter.</p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Quick Links</p>
+        <ul class="footer-links">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Branding Quiz</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Say Hello</p>
+        <div class="footer-contact-links">
+          <a href="mailto:info@encagency.com">info@encagency.com</a>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+        </div>
+        <div class="footer-clock">
+          <p class="clock-greeting" id="clock-greeting">Good Morning</p>
+          <p class="clock-time" id="clock-time">&mdash;</p>
+          <p class="clock-city">in PHX, AZ</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 ENC, All Rights Reserved.</span>
+      <div class="footer-social">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Navbar scroll ────────────────────────
+    const nav = document.getElementById('navbar');
+    let lastY = 0;
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 40);
+      lastY = y;
+    }, { passive: true });
+
+    // ── FAQ accordion ────────────────────────
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item   = btn.parentElement;
+        const answer = item.querySelector('.faq-answer');
+        const icon   = btn.querySelector('.faq-icon');
+        const isOpen = item.classList.contains('open');
+
+        // collapse all
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-answer').style.maxHeight = '0';
+          i.querySelector('.faq-icon').textContent = '+';
+        });
+
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = (answer.scrollHeight + 48) + 'px';
+          icon.textContent = '\u2212';
+        }
+      });
+    });
+
+    // ── Phoenix clock ────────────────────────
+    function updateClock() {
+      const now = new Date();
+
+      const timeStr = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Phoenix',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      }).format(now);
+
+      const hour = parseInt(new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Phoenix',
+        hour: 'numeric',
+        hour12: false
+      }).format(now), 10);
+
+      const greeting = hour < 12 ? 'Good Morning'
+                     : hour < 17 ? 'Good Afternoon'
+                     :             'Good Evening';
+
+      document.getElementById('clock-time').textContent     = timeStr;
+      document.getElementById('clock-greeting').textContent = greeting;
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
+  </script>
+
+</body>
+</html>

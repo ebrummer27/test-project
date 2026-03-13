@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Colors ──────────────────────────────────────────────────────────── */
+  --color-orange:    #F15A35;
+  --color-enc-black: #111111;
+  --color-cream:     #FCF3E7;   /* warm brand background — also used for bg-cream */
+  --color-border:    #E4D8C8;   /* warm-toned border on cream bg */
+  --color-muted:     #777777;
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+
+  /*
+   * Founders Grotesk — loaded via Adobe Fonts (Typekit).
+   * Applied to all headings (h1–h4) and navigation via base styles below.
+   * Tailwind utility: font-heading
+   */
+  --font-heading: 'founders-grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  /*
+   * Swear Text — loaded via Adobe Fonts (Typekit).
+   * Used for decorative/accent/display moments: pull quotes, italic taglines,
+   * the "on purpose." flourish, blockquotes, publication names.
+   * Tailwind utility: font-serif  (keeps all existing font-serif italic usages)
+   */
+  --font-serif: 'swear-text', Georgia, 'Times New Roman', serif;
+
+  /*
+   * Body — clean system sans-serif stack.
+   * Tailwind utility: font-sans
+   */
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+
+  /* ── Animation ───────────────────────────────────────────────────────── */
+  --animate-marquee: marquee-slide 30s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes marquee-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: #111111;
+    background: #FCF3E7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * Global heading font — Founders Grotesk.
+   * Components that also set font-heading explicitly are fine (idempotent).
+   * Components that set font-serif on headings override this → those are
+   * updated below to use font-heading instead.
+   */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Pause marquee on hover */
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
