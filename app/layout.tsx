@@ -20,7 +20,7 @@ export default function RootLayout({
          *   - founders-grotesk  (headings)
          *   - swear-text        (accent / display / italic moments)
          */}
-        <link rel="stylesheet" href="https://use.typekit.net/XXXXXXXX.css" />
+        <link rel="stylesheet" href="https://use.typekit.net/nvo2hqs.css" />
       </head>
       <body>{children}</body>
     </html>
